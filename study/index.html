@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Study</title>
+<title>Biology Review</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A focus timer, to-do list, flashcards and notes, with a soccer game for your breaks.">
+<meta name="description" content="Biology flashcards, a focus timer, to-do list and notes, with a soccer game for your breaks.">
 <meta name="theme-color" content="#17493f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317493f'/><rect x='6' y='9' width='20' height='14' rx='2' fill='%23fff'/><path d='M6 13.500h20' stroke='%23e4572e' stroke-width='1.500'/></svg>">
 <style>
@@ -72,10 +72,10 @@ ul{list-style:none;padding:0}
 </head>
 <body>
 <header>
-  <h1>Study</h1>
+  <h1>Biology Review</h1>
   <div role="tablist" aria-label="Sections">
-    <button role="tab" id="t-focus" aria-controls="focus">Focus</button>
     <button role="tab" id="t-cards" aria-controls="cards">Flashcards</button>
+    <button role="tab" id="t-focus" aria-controls="focus">Focus</button>
     <button role="tab" id="t-notes" aria-controls="notes">Notes</button>
     <button role="tab" id="t-break" aria-controls="break">Break</button>
   </div>
@@ -106,20 +106,21 @@ ul{list-style:none;padding:0}
 </main>
 <script>
 'use strict';
-const $ = id => document.getElementById(id), tabs = ['focus', 'cards', 'notes', 'break'];
-const D = { tasks: [], notes: '', mins: 25, cards: [['What does a mitochondrion do?', 'Makes most of the cell’s ATP (energy)'], ['What is the quadratic formula?', 'x = (−b ± √(b² − 4ac)) / 2a'], ['When did World War I begin?', '1914']] };
-try { const o = JSON.parse(localStorage.getItem('study') || '{}'); for (const k in D) if (typeof o[k] === typeof D[k]) D[k] = o[k]; } catch (e) {}
-const save = () => { try { localStorage.setItem('study', JSON.stringify(D)); return true; } catch (e) { return false; } };
+const GAME = '../';   // where the Break tab's game lives
+const $ = id => document.getElementById(id), tabs = ['cards', 'focus', 'notes', 'break'];
+const D = { tasks: [], notes: '', mins: 25, cards: [["What does a mitochondrion do?", "Makes most of the cell’s ATP through cellular respiration"], ["What is the equation for photosynthesis?", "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂"], ["What is osmosis?", "Diffusion of water across a selectively permeable membrane"], ["How does active transport differ from diffusion?", "It uses energy (ATP) to move substances from low to high concentration"], ["What does a ribosome do?", "Builds proteins by translating mRNA"], ["Name two differences between prokaryotic and eukaryotic cells.", "Prokaryotes have no nucleus and no membrane-bound organelles"], ["What are the stages of mitosis, in order?", "Prophase, metaphase, anaphase, telophase"], ["How do the results of mitosis and meiosis differ?", "Mitosis: 2 identical diploid cells. Meiosis: 4 different haploid cells"], ["What are the base pairs in DNA?", "Adenine with thymine, cytosine with guanine"], ["What happens in transcription?", "DNA is copied into mRNA, in the nucleus of eukaryotes"], ["What is a codon?", "Three mRNA bases that code for one amino acid or a stop signal"], ["What is the difference between genotype and phenotype?", "Genotype is the alleles; phenotype is the trait you can observe"], ["Cross Bb × Bb. What fraction show the recessive trait?", "One quarter (bb)"], ["What does an enzyme do?", "Speeds up a reaction by lowering its activation energy"], ["What is natural selection?", "Individuals with helpful inherited traits survive and reproduce more, so those traits become more common"], ["About how much energy passes to the next trophic level?", "About 10%"]] };
+try { const o = JSON.parse(localStorage.getItem('biology-review') || '{}'); for (const k in D) if (typeof o[k] === typeof D[k]) D[k] = o[k]; } catch (e) {}
+const save = () => { try { localStorage.setItem('biology-review', JSON.stringify(D)); return true; } catch (e) { return false; } };
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 /* tabs: the address keeps the open one, so /study/#break links straight to the game */
 let game = null;
 function open(id, push) {
-  if (!tabs.includes(id)) id = 'focus';
+  if (!tabs.includes(id)) id = 'cards';
   for (const t of tabs) { $(t).hidden = t !== id; $('t-' + t).setAttribute('aria-selected', t === id); $('t-' + t).tabIndex = t === id ? 0 : -1; }
   if (push) history.replaceState(null, '', '#' + id);
   if (id === 'break') {
-    if (!game) { game = el('iframe', { src: '../', title: 'Paws vs Jaws soccer game', allow: 'fullscreen; autoplay' }); game.onload = () => { if (!$('break').hidden) game.focus(); }; $('break').append(game); } else game.focus();
+    if (!game) { game = el('iframe', { src: GAME, title: 'Paws vs Jaws soccer game', allow: 'fullscreen; autoplay' }); game.onload = () => { if (!$('break').hidden) game.focus(); }; $('break').append(game); } else game.focus();
   } else if (game) game.contentWindow.postMessage('pause-game', location.origin);
 }
 for (const t of tabs) $('t-' + t).onclick = () => open(t, true);
@@ -132,7 +133,7 @@ const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 function draw() {
   if (end) { left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); if (!left) finish(); }
   $('time').textContent = fmt(left); $('fill').style.width = 100 - left / (D.mins * 60) * 100 + '%';
-  $('go').textContent = end ? 'Pause' : left < D.mins * 60 && left ? 'Resume' : 'Start'; document.title = end ? fmt(left) + ' · Study' : 'Study';
+  $('go').textContent = end ? 'Pause' : left < D.mins * 60 && left ? 'Resume' : 'Start'; document.title = end ? fmt(left) + ' · Biology Review' : 'Biology Review';
   for (const b of $('modes').children) b.setAttribute('aria-pressed', +b.dataset.m === D.mins);
 }
 function stop() { end = 0; clearInterval(tick); }

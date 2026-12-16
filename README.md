@@ -4,7 +4,7 @@ Tigers against sharks in a goofy 2-minute arcade soccer match. It runs in any ph
 
 **Play: https://ayawndas-ui.github.io/paws-vs-jaws/**
 
-**Study site, with the game in its Break tab: https://ayawndas-ui.github.io/paws-vs-jaws/study/**
+**Biology Review, with the game in its Break tab: https://ayawndas-ui.github.io/paws-vs-jaws/study/**
 
 ## How to play
 
@@ -56,7 +56,7 @@ Players get the new version the next time they open the game online.
 | File | What it is |
 |---|---|
 | `index.html` | The whole game. The settings worth changing are at the top of the script: match length, speeds, difficulty, characters and moves |
-| `study/index.html` | The study site: focus timer, to-do list, flashcards, notes and the Break tab |
+| `study/index.html` | Biology Review: flashcards, focus timer, to-do list, notes and the Break tab |
 | `sw.js` | Offline support |
 | `manifest.webmanifest`, `icons/` | Home-screen name and icon |
 
