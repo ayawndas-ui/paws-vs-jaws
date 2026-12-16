@@ -31,6 +31,25 @@ Let go while the arrow is green (just inside a post) for a **perfect shot**, whi
 **Brexit** is a flying hard tackle: it flattens whoever it hits and wins the ball, but a miss leaves you on the floor.
 Ankle Breaker takes about 12 seconds to come back, Brexit 10. Medium and Hard opponents use them too.
 
+## Two players
+
+Choose **2 Players** to play a friend on the same device. Each picks a character (no doubles), then it's 2 minutes plus golden goal as usual.
+
+- **Phone or tablet:** lay it flat and sit at opposite ends. Each end has its own stick and buttons, facing that player.
+- **Computer:** share the keyboard.
+
+| | Player 1 | Player 2 |
+|---|---|---|
+| Move | WASD | Arrow keys |
+| Shoot / tackle | Space | Enter |
+| Pass | E | L |
+| Ankle Breaker / Brexit | Q | K |
+| Sprint | Left Shift | Right Shift |
+
+Esc pauses. Two-player results don't change your high scores.
+
+## Characters
+
 | Character | Speed | Shot | Tackle | Skill |
 |---|---|---|---|---|
 | Stripes (tiger) | 3 | 3 | 3 | 4 |
