@@ -14,7 +14,7 @@ You always control the teammate nearest the ball, marked with a white ring and a
 | | Phone | Keyboard / mouse |
 |---|---|---|
 | Move | Left thumb, anywhere on the left half | WASD or arrow keys |
-| Shoot | Hold SHOOT to charge, release to kick | Hold and release Space, or click the right half of the screen to aim with the mouse |
+| Shoot | Hold SHOOT, release when the arrow points where you want | Same with Space, or the mouse button on the right half of the screen |
 | Pass | PASS, towards your stick direction | E or J |
 | Ankle Breaker | ANKLES, when you have the ball | Q or K |
 | Brexit | BREXIT, when you don't have the ball | Q or K |
@@ -22,9 +22,14 @@ You always control the teammate nearest the ball, marked with a white ring and a
 | Sprint | SPRINT (short burst, then a cooldown) | Shift |
 | Pause / mute | Buttons at the top | Esc or P / M |
 
+**Shooting:** hold SHOOT and an arrow swings up and down like a clock hand. Let go and the ball goes where it points. It swings a little past both posts, so you can miss.
+Let go while the arrow is green (just inside a post) for a **perfect shot**, which is faster and harder to save. Longer holds shoot harder. Tap SHOOT as a pass arrives to hit it first time.
+
+**Keepers** pass to an open teammate when they get the ball, and opponents have to back off until they do.
+
 **Ankle Breaker** sidesteps the nearest defender and drops them for 2 seconds.
 **Brexit** is a flying hard tackle: it flattens whoever it hits and wins the ball, but a miss leaves you on the floor.
-Both have a cooldown. Medium and Hard opponents use them too.
+Ankle Breaker takes about 12 seconds to come back, Brexit 10. Medium and Hard opponents use them too.
 
 | Character | Speed | Shot | Tackle | Skill |
 |---|---|---|---|---|
