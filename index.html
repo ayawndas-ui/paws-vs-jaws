@@ -175,7 +175,8 @@ h2{font-size:clamp(34px,10vmin,60px);font-weight:900;line-height:1;letter-spacin
    ===================================================================== */
 
 /* ---------- tuning: the numbers worth playing with ---------- */
-const L = 1000, W = 640, CY = W / 2;       // pitch size
+const L = 1250, W = 800, CY = W / 2;       // pitch size
+const VIEW_L = 1000, VIEW_W = 640;         // how much of it sets the zoom; the camera follows the ball over the rest
 const GOAL = 105, DEPTH = 46;              // half goal width, net depth
 const MATCH = 120;                         // seconds
 const BALL_R = 14, GIANT_R = 34, FRICTION = .9;
@@ -505,7 +506,7 @@ function kick(p, dx, dy, sp, pow) {
   ball.owner = null; ball.vx = dx * sp; ball.vy = dy * sp; ball.last = p.team; p.cd = .32; p.hold = 0; p.hop = .25; p.fx = dx; p.fy = dy; G.passTo = null;
   if (!G.attract) G.shake = Math.max(G.shake, calm ? 0 : pow * .5);
   Snd.kick(pow); puff(ball.x, ball.y, 3 + pow * 7 | 0, pow > .6 ? '#ffe27a' : '#eafff0', 90 + pow * 160);
-  if (!p.gk && pow > .75 && prog(p.team, p.x) > 560) Snd.cheer(false);
+  if (!p.gk && pow > .75 && prog(p.team, p.x) > L * .56) Snd.cheer(false);
 }
 function pass(p, q) {
   const d = dist(p, q), t = clamp(d / 520, .15, .8), tx = clamp(q.x + q.vx * t * .7, 30, L - 30), ty = clamp(q.y + q.vy * t * .7, 30, W - 30);
@@ -567,7 +568,7 @@ function keeper(p, c, dt) {
     if (p.hold > .85) { const q = bestPass(p, false); q ? pass(p, q) : kick(p, d, rnd(-.5, .5), 700, .5); }
     return drive(p, p.tx - p.x, p.ty - p.y, c.gk * .5, dt, 12);
   }
-  const near = prog(t, ball.x), incoming = !ball.owner && ball.vx * -d > 260 && near < 620;
+  const near = prog(t, ball.x), incoming = !ball.owner && ball.vx * -d > 260 && near < L * .62;
   p.seen = incoming ? p.seen + dt : 0;
   let tx = gx + d * (near < 300 ? 48 : 36), ty = CY + clamp((ball.y - CY) * .45, -80, 80), sp = c.gk;
   if (incoming && p.seen > c.react * .55) { const tt = (p.x - ball.x) / ball.vx; ty = clamp(ball.y + ball.vy * Math.max(0, tt), CY - 100, CY + 100); sp *= 1.65; }
@@ -738,11 +739,11 @@ function layout() {
   const port = h > w, dpr = Math.min(devicePixelRatio || 1, 2), short = !port && h <= 500, m = Math.min(w, h);
   Object.assign(view, { w, h, port, dpr }); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   const top = st + (short ? 48 : 62); view.uw = port ? W : L; view.uh = port ? L : W;
-  const mx = port ? MW : MG, my = port ? MG : MW, fw = view.uw + 2 * mx, fh = view.uh + 2 * my;
+  const mx = port ? MW : MG, my = port ? MG : MW, fw = view.uw + 2 * mx, fh = view.uh + 2 * my, zw = (port ? VIEW_W : VIEW_L) + 2 * mx, zh = (port ? VIEW_L : VIEW_W) + 2 * my;
   if (port) {
     const ch = clamp(h * .235, 150, 215) + sb; view.ax = 0; view.ay = top; view.aw = w; view.ah = h - top - ch;
-    view.s = Math.min(w / fw, Math.min(w / fw, view.ah / fh) * 1.45);  // fill the width; the camera follows the ball if it runs long
-  } else { const gut = Math.min(130, w * .12) + Math.max(sl, sr); view.ax = 0; view.ay = top; view.aw = w; view.ah = h - top - 2; view.s = Math.min((w - 2 * gut) / fw, view.ah / fh); }
+    view.s = Math.min(w / zw, Math.min(w / zw, view.ah / zh) * 1.45);
+  } else { const gut = Math.min(130, w * .12) + Math.max(sl, sr); view.ax = gut; view.ay = top; view.aw = w - 2 * gut; view.ah = h - top - 2; view.s = Math.min(view.aw / zw, view.ah / zh); }
   ui.shr = clamp(m * .112, 37, 56); const r = ui.spr = ui.shr * .78, gp = 9; ui.jr = clamp(m * .135, 44, 64);
   ui.shx = w - sr - ui.shr - 14; ui.shy = h - sb - ui.shr - 18;
   if (port) { ui.spx = ui.shx - ui.shr - r - gp; ui.spy = ui.shy + ui.shr - r; ui.xx = w - sr - r - 14; ui.xy = ui.shy - ui.shr - r - gp; ui.pax = ui.xx - 2 * r - gp; ui.pay = ui.spy - 2 * r - gp; }
@@ -764,7 +765,7 @@ function paintPitch(mx, my, fw, fh) {                                   // stati
   g.setTransform(k, 0, 0, k, mx * k, my * k);
   g.fillStyle = INK; rr(g, -mx, -my, fw, fh, 30); g.fill(); g.fillStyle = '#2f9e55'; rr(g, -mx + 6, -my + 6, fw - 12, fh - 12, 25); g.fill();
   if (view.port) g.transform(0, -1, 1, 0, 0, L);                        // field -> upright view
-  for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? '#3fc069' : '#4dcd76'; g.fillRect(i * 100, 0, 100.5, W); }
+  for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? '#3fc069' : '#4dcd76'; g.fillRect(i * L / 10, 0, L / 10 + .5, W); }
   g.strokeStyle = '#f4fff2'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeRect(0, 0, L, W);
   g.beginPath(); g.moveTo(L / 2, 0); g.lineTo(L / 2, W); g.moveTo(L / 2 + 85, CY); g.arc(L / 2, CY, 85, 0, TAU); g.stroke();
   g.fillStyle = '#f4fff2'; g.beginPath(); g.arc(L / 2, CY, 8, 0, TAU); g.fill();
@@ -872,7 +873,7 @@ function render() {
     if (p.kind) { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = Math.min(1, k * 4); g.fillRect(-p.size / 2, -p.size / 3 * Math.abs(Math.cos(p.rot * 1.7)), p.size, p.size * .66 * Math.abs(Math.cos(p.rot * 1.7)) + 1); g.restore(); }
     else { g.globalAlpha = k; g.beginPath(); g.arc(p.x, p.y, p.size * k, 0, TAU); g.fill(); } }
   g.globalAlpha = 1;
-  if (G.shout.t > 0 && G.state !== 'replay') { const h = G.shout, [x, y] = toView(h.x, h.y), k = 1.1 - h.t, z = 50 * Math.min(1, .4 + k * 6), hw = 125, lx = clamp(x, hw - 10, view.uw - hw + 10);
+  if (G.shout.t > 0 && G.state !== 'replay') { const h = G.shout, [x, y] = toView(h.x, h.y), k = 1.1 - h.t, z = 50 * Math.min(1, .4 + k * 6), hw = 125, lx = clamp(x, cam.x0 + hw, cam.x1 - hw);
     g.globalAlpha = Math.min(1, h.t * 4); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = 13; label(g, '', 0, 0, z, h.col); g.strokeText(h.txt, lx, y - 72 - k * 26); g.fillText(h.txt, lx, y - 72 - k * 26); g.globalAlpha = 1; }
   g.setTransform(d, 0, 0, d, 0, 0);
   if (G.state === 'replay') { g.fillStyle = INK; g.fillRect(0, view.h - 26, view.w, 26); }
